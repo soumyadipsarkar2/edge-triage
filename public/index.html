@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edge Triage</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Edge Triage</a>
+    <button id="recheck" class="quiet" hidden>Check again</button>
+  </header>
+
+  <main id="start">
+    <h1>Why is this site slow or down?</h1>
+    <p>Edge Triage checks DNS, redirects, status codes and response times from Cloudflare's network, then explains what it found.</p>
+    <form id="start-form">
+      <label for="host">Website</label>
+      <input id="host" name="host" required maxlength="300" placeholder="example.com" autocomplete="off" autocapitalize="none" spellcheck="false">
+      <label for="symptom">What are you seeing? <span>Optional</span></label>
+      <textarea id="symptom" name="symptom" rows="3" maxlength="500" placeholder="Loads slowly since this morning"></textarea>
+      <button id="start-button">Run checks</button>
+      <p id="start-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="case" hidden>
+    <section aria-labelledby="case-host" class="evidence">
+      <h1 id="case-host"></h1>
+      <p id="case-symptom"></p>
+      <p id="status" role="status"></p>
+      <ul id="findings"></ul>
+      <details id="raw" hidden><summary>Raw results</summary><div id="raw-body"></div></details>
+    </section>
+    <section aria-label="Conversation" class="chat">
+      <div id="messages" aria-live="polite"></div>
+      <form id="chat-form">
+        <label for="question" class="sr">Ask about this case</label>
+        <input id="question" maxlength="1000" placeholder="Ask about this case" autocomplete="off">
+        <button id="send">Send</button>
+      </form>
+      <p id="chat-error" class="error" role="alert"></p>
+    </section>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
