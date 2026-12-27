@@ -1,0 +1,20 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edge-triage",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "assets": { "directory": "./public" },
+  "ai": { "binding": "AI" },
+  "durable_objects": {
+    "bindings": [{ "name": "CASES", "class_name": "CaseRoom" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CaseRoom"] }],
+  "workflows": [
+    { "name": "edge-triage", "binding": "TRIAGE", "class_name": "TriageWorkflow" }
+  ],
+  // Every check and chat message costs AI usage, so limit each visitor.
+  "ratelimits": [
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 20, "period": 60 } }
+  ]
+}
